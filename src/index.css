@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Accessibility classes */
+
+/* Large Text Mode */
+.accessibility-large-text {
+  font-size: 1.15rem !important;
+}
+.accessibility-large-text h1 {
+  font-size: 2.5rem !important;
+}
+.accessibility-large-text h2 {
+  font-size: 2rem !important;
+}
+.accessibility-large-text h3 {
+  font-size: 1.5rem !important;
+}
+.accessibility-large-text p, 
+.accessibility-large-text span, 
+.accessibility-large-text label, 
+.accessibility-large-text input, 
+.accessibility-large-text button,
+.accessibility-large-text select {
+  font-size: 1.25rem !important;
+}
+
+/* High Contrast Mode */
+.accessibility-high-contrast {
+  --tw-bg-opacity: 1 !important;
+}
+.accessibility-high-contrast .shadow-ui-panel {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+.accessibility-high-contrast .shadow-ui-panel button {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffff00 !important;
+}
+.accessibility-high-contrast .shadow-ui-panel button:hover {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+}
+.accessibility-high-contrast .shadow-ui-panel input,
+.accessibility-high-contrast .shadow-ui-panel select {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Large Controls Mode */
+.accessibility-large-controls button,
+.accessibility-large-controls input,
+.accessibility-large-controls select {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  min-height: 3.5rem !important;
+}
+
+/* Pulse animation for voice recognition */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 12px rgba(20, 184, 166, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+  }
+}
+
+.voice-pulse {
+  animation: pulse-ring 1.5s infinite;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
